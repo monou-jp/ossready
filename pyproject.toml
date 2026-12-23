@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ossready"
+version = "1.0.0"
+description = "公開前の「うっかり」を見つけるツール"
+readme = "README.md"
+requires-python = ">=3.6"
+authors = [{ name = "門王" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://monou-jp.github.io/ossready/"
+Repository = "https://github.com/monou-jp/ossready"
+
+[project.scripts]
+ossready = "ossready:main"
+
+[tool.setuptools]
+py-modules = ["ossready"]

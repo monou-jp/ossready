@@ -1,0 +1,11 @@
+{
+  "allow": [
+    "info@example.co.jp",
+    "03-0000-1111"
+  ],
+  "ignore": [
+    "tests/fixtures/*",
+    "docs/sample.csv",
+    "vendor/"
+  ]
+}

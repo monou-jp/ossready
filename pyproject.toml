@@ -4,16 +4,31 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ossready"
-version = "1.0.0"
+version = "1.1.0"
 description = "公開前の「うっかり」を見つけるツール"
 readme = "README.md"
 requires-python = ">=3.6"
+license = { text = "BSD-3-Clause" }
 authors = [{ name = "門王" }]
+keywords = ["oss", "secrets", "pre-push", "git", "audit", "privacy", "license"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Natural Language :: Japanese",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
 dependencies = []
 
 [project.urls]
 Homepage = "https://monou-jp.github.io/ossready/"
 Repository = "https://github.com/monou-jp/ossready"
+Issues = "https://github.com/monou-jp/ossready/issues"
+Changelog = "https://github.com/monou-jp/ossready/blob/main/CHANGELOG.md"
 
 [project.scripts]
 ossready = "ossready:main"

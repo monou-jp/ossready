@@ -1,0 +1,9 @@
+# pre-commit（https://pre-commit.com/）で使う例
+# このファイルを、調べたいリポジトリの .pre-commit-config.yaml に置き、次を実行します。
+#   pre-commit install --hook-type pre-push
+
+repos:
+  - repo: https://github.com/monou-jp/ossready
+    rev: v1.1.0
+    hooks:
+      - id: ossready

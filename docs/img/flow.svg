@@ -1,1 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif"><title>使い方の流れ: 登録する → 調べる → 直して公開</title><rect width="960" height="170" fill="#fff"/><rect x="10" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="42" cy="45" r="16" fill="#0b5c7a"/><text x="42" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text><text x="70" y="52" font-size="20" font-weight="700" fill="#1b2a36">登録する</text><text x="28" y="92" font-size="16" fill="#1b2a36">出てはいけない顧客名などを一度</text><text x="28" y="118" font-size="16" fill="#1b2a36">だけ登録</text><path d="M298 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/><rect x="330" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="362" cy="45" r="16" fill="#0b5c7a"/><text x="362" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text><text x="390" y="52" font-size="20" font-weight="700" fill="#1b2a36">調べる</text><text x="348" y="92" font-size="16" fill="#1b2a36">python3 ossready.py で全ファイ</text><text x="348" y="118" font-size="16" fill="#1b2a36">ルを確認</text><path d="M618 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/><rect x="650" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="682" cy="45" r="16" fill="#0b5c7a"/><text x="682" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text><text x="710" y="52" font-size="20" font-weight="700" fill="#1b2a36">直して公開</text><text x="668" y="92" font-size="16" fill="#1b2a36">--install-hook で次からは自動</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" role="img" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic UI',Meiryo,sans-serif">
+  <title>使い方の流れ: 1 登録する → 2 調べる → 3 直す → 4 見張る</title>
+  <style>
+    .box{fill:#eef5f8;stroke:#0b5c7a;stroke-width:1.5}
+    .num{fill:#0b5c7a}.numt{fill:#fff;font-size:17px;font-weight:700}
+    .h{fill:#1b2a36;font-size:21px;font-weight:700}.t{fill:#1b2a36;font-size:15px}
+    .c{fill:#0b5c7a;font-size:13.5px;font-family:Consolas,Menlo,monospace}
+    .arrow{fill:none;stroke:#0b5c7a;stroke-width:2.5}
+  </style>
+  <g>
+    <rect class="box" x="6" y="8" width="226" height="194" rx="10"/>
+    <circle class="num" cx="38" cy="44" r="16"/><text class="numt" x="38" y="50" text-anchor="middle">1</text>
+    <text class="h" x="64" y="51">登録する</text>
+    <text class="t" x="24" y="92">出てはいけない顧客名を</text>
+    <text class="t" x="24" y="116">一度だけ登録</text>
+    <text class="c" x="24" y="176">--add-word 見本病院</text>
+  </g>
+  <path class="arrow" d="M240 105h18m-8-7l8 7l-8 7"/>
+  <g>
+    <rect class="box" x="264" y="8" width="226" height="194" rx="10"/>
+    <circle class="num" cx="296" cy="44" r="16"/><text class="numt" x="296" y="50" text-anchor="middle">2</text>
+    <text class="h" x="322" y="51">調べる</text>
+    <text class="t" x="282" y="92">公開される範囲のファイルを</text>
+    <text class="t" x="282" y="116">まとめて確認</text>
+    <text class="c" x="282" y="176">ossready --history</text>
+  </g>
+  <path class="arrow" d="M498 105h18m-8-7l8 7l-8 7"/>
+  <g>
+    <rect class="box" x="522" y="8" width="226" height="194" rx="10"/>
+    <circle class="num" cx="554" cy="44" r="16"/><text class="numt" x="554" y="50" text-anchor="middle">3</text>
+    <text class="h" x="580" y="51">直す</text>
+    <text class="t" x="540" y="92">「→」の手順どおりに直して、</text>
+    <text class="t" x="540" y="116">もう一度調べる</text>
+    <text class="c" x="540" y="176">--init で .gitignore</text>
+  </g>
+  <path class="arrow" d="M756 105h18m-8-7l8 7l-8 7"/>
+  <g>
+    <rect class="box" x="780" y="8" width="214" height="194" rx="10"/>
+    <circle class="num" cx="812" cy="44" r="16"/><text class="numt" x="812" y="50" text-anchor="middle">4</text>
+    <text class="h" x="838" y="51">見張る</text>
+    <text class="t" x="798" y="92">push のたび・CI で</text>
+    <text class="t" x="798" y="116">自動で確認</text>
+    <text class="c" x="798" y="176">--install-hook</text>
+  </g>
+</svg>

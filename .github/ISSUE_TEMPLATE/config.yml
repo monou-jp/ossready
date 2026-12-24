@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 脆弱性の報告
+    url: https://github.com/monou-jp/ossready/security/advisories/new
+    about: セキュリティの問題は公開の Issue ではなく、こちらから非公開で知らせてください

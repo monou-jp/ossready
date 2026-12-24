@@ -1,0 +1,8 @@
+- id: ossready
+  name: ossready（公開前の確認）
+  description: 顧客名・認証情報・個人のパス・不要なファイルが残っていないか調べる
+  entry: ossready
+  language: python
+  pass_filenames: false
+  always_run: true
+  stages: [pre-push]

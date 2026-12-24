@@ -1,0 +1,29 @@
+# ossready を GitHub Actions で動かす例
+# このファイルを、調べたいリポジトリの .github/workflows/ossready.yml に置いてください。
+#
+# 出てはいけない言葉（顧客名など）は、リポジトリに書かずに Secrets へ登録します。
+#   Settings → Secrets and variables → Actions → New repository secret
+#   名前: OSSREADY_WORDS / 値: 1行に1つ（例: 見本病院 改行 例示クリニック）
+
+name: ossready
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ossready:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # 過去のコミットも調べるため
+      - uses: monou-jp/ossready@v1.1.0
+        with:
+          words: ${{ secrets.OSSREADY_WORDS }}
+          history: "true"
+          # strict: "true"        # 注意だけでも失敗にする
+          # args: "--links"       # Markdown の外部リンクも確かめる

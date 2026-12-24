@@ -1,0 +1,44 @@
+name: ossready
+description: 公開前の「うっかり」（顧客名・認証情報・個人のパス・不要なファイル・書類の不足）を見つける
+author: monou-jp
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  path:
+    description: 調べるフォルダ
+    default: "."
+  words:
+    description: 出てはいけない言葉（1行に1つ）。リポジトリに書かず、secrets から渡す
+    default: ""
+  history:
+    description: 過去のコミットも調べる（actions/checkout で fetch-depth 0 が必要）
+    default: "false"
+  strict:
+    description: 注意だけでも失敗にする
+    default: "false"
+  args:
+    description: そのほかに ossready へ渡す指定（例 "--links --max 0"）
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: ossready
+      shell: bash
+      env:
+        OSSREADY_WORDS: ${{ inputs.words }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_HISTORY: ${{ inputs.history }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_ARGS: ${{ inputs.args }}
+      run: |
+        py="$(command -v python3 || command -v python)"
+        set -- "$INPUT_PATH" --format github
+        [ "$INPUT_HISTORY" = "true" ] && set -- "$@" --history
+        [ "$INPUT_STRICT" = "true" ] && set -- "$@" --strict
+        # INPUT_ARGS は空白で区切って渡す（* などの展開や、シェルとしての解釈はしない）
+        set -f
+        for a in $INPUT_ARGS; do set -- "$@" "$a"; done
+        "$py" "$GITHUB_ACTION_PATH/ossready.py" "$@"

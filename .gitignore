@@ -1,9 +1,43 @@
+# Python
 __pycache__/
-*.pyc
-.idea/
-.vscode/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+htmlcov/
+
+# 仮想環境
 venv/
 .venv/
-dist/
-build/
-*.egg-info/
+env/
+
+# エディタ・OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 秘密の情報（このリポジトリでは使わないが、念のため）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 登録した言葉はホームに置くもの。リポジトリには入れない
+words.txt
+.ossready/
+
+# ログ・一時ファイル
+*.log
+*.bak
+*.tmp

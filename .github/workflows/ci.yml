@@ -16,8 +16,11 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python: ["3.9", "3.11", "3.13"]
+        python: ["3.10", "3.12", "3.14"]
         include:
+          # ubuntu-latest（26.04）には 3.9 以前がないため、古い版は 24.04 で試す
+          - os: ubuntu-24.04
+            python: "3.8"
           - os: windows-latest
             python: "3.13"
           - os: macos-latest
